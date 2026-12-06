@@ -1,0 +1,120 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  >=Stealth,
+  thick,
+  node/.style={circle, fill=black, inner sep=1.3pt},
+  term/.style={circle, draw=black, fill=white, inner sep=1.6pt}
+]
+  % Coordinates
+  \coordinate (vin) at (0, 0);
+  \coordinate (split) at (1.0, 0);
+  \coordinate (top_in) at (1.0, 1.4);
+  \coordinate (bot_in) at (1.0, -1.4);
+  \coordinate (n1) at (3.2, 1.4);
+  \coordinate (n2) at (3.2, -1.4);
+  \coordinate (gnd_l) at (3.2, 0);
+  \coordinate (gnd_c) at (4.6, 0);
+  \coordinate (gnd_r) at (6.0, 0);
+  \coordinate (top_out) at (6.0, 1.4);
+  \coordinate (bot_out) at (6.0, -1.4);
+  \coordinate (vdc_p) at (7.6, 1.4);
+  \coordinate (vdc_m) at (7.6, -1.4);
+
+  % Input split
+  \draw (vin) -- (split);
+  \draw (split) -- (top_in);
+  \draw (split) -- (bot_in);
+  \node[term, label=left:{$V_{\text{RF}}$}] at (vin) {};
+  \node[node] at (split) {};
+
+  % C1 (top input cap)
+  \draw (top_in) -- (1.85, 1.4);
+  \draw (1.85, 1.1) -- (1.85, 1.7);
+  \draw (2.15, 1.1) -- (2.15, 1.7);
+  \draw (2.15, 1.4) -- (n1);
+  \node[above] at (2.0, 1.72) {$C_1$};
+
+  % C3 (bottom input cap)
+  \draw (bot_in) -- (1.85, -1.4);
+  \draw (1.85, -1.7) -- (1.85, -1.1);
+  \draw (2.15, -1.7) -- (2.15, -1.1);
+  \draw (2.15, -1.4) -- (n2);
+  \node[below] at (2.0, -1.72) {$C_3$};
+
+  % D1 (gnd_l -> n1, pointing up)
+  \draw (gnd_l) -- (3.2, 0.5);
+  \draw (2.95, 0.5) -- (3.45, 0.5) -- (3.2, 0.9) -- cycle;
+  \draw (2.95, 0.9) -- (3.45, 0.9);
+  \draw (3.2, 0.9) -- (n1);
+  \node[left] at (2.9, 0.7) {$D_1$};
+
+  % D3 (n2 -> gnd_l, pointing up)
+  \draw (n2) -- (3.2, -0.9);
+  \draw (2.95, -0.9) -- (3.45, -0.9) -- (3.2, -0.5) -- cycle;
+  \draw (2.95, -0.5) -- (3.45, -0.5);
+  \draw (3.2, -0.5) -- (gnd_l);
+  \node[left] at (2.9, -0.7) {$D_3$};
+
+  % D2 (n1 -> top_out, pointing right)
+  \draw (n1) -- (4.35, 1.4);
+  \draw (4.35, 1.15) -- (4.35, 1.65) -- (4.75, 1.4) -- cycle;
+  \draw (4.75, 1.15) -- (4.75, 1.65);
+  \draw (4.75, 1.4) -- (top_out);
+  \node[above] at (4.55, 1.68) {$D_2$};
+
+  % D4 (bot_out -> n2, pointing left)
+  \draw (bot_out) -- (4.75, -1.4);
+  \draw (4.75, -1.65) -- (4.75, -1.15) -- (4.35, -1.4) -- cycle;
+  \draw (4.35, -1.65) -- (4.35, -1.15);
+  \draw (4.35, -1.4) -- (n2);
+  \node[below] at (4.55, -1.68) {$D_4$};
+
+  % RF Ground bus
+  \draw (gnd_l) -- (gnd_r);
+  \node[above] at (4.6, 0.08) {RF Ground};
+  \draw (4.6, 0) -- (4.6, -0.35);
+  \draw (4.3, -0.35) -- (4.9, -0.35);
+  \draw (4.4, -0.48) -- (4.8, -0.48);
+  \draw (4.5, -0.61) -- (4.7, -0.61);
+
+  % C2 (top_out -> gnd_r)
+  \draw (top_out) -- (6.0, 0.85);
+  \draw (5.7, 0.85) -- (6.3, 0.85);
+  \draw (5.7, 0.55) -- (6.3, 0.55);
+  \draw (6.0, 0.55) -- (gnd_r);
+  \node[left] at (5.68, 0.7) {$C_2$};
+
+  % C4 (gnd_r -> bot_out)
+  \draw (gnd_r) -- (6.0, -0.55);
+  \draw (5.7, -0.55) -- (6.3, -0.55);
+  \draw (5.7, -0.85) -- (6.3, -0.85);
+  \draw (6.0, -0.85) -- (bot_out);
+  \node[left] at (5.68, -0.7) {$C_4$};
+
+  % Output & Load
+  \draw (top_out) -- (vdc_p);
+  \draw (bot_out) -- (vdc_m);
+  \draw (7.1, 1.4) -- (7.1, 0.55);
+  \draw (6.88, 0.55) rectangle (7.32, -0.55);
+  \draw (7.1, -0.55) -- (7.1, -1.4);
+  \node[right] at (7.35, 0) {$R_{\text{load}}$};
+
+  \node[node] at (n1) {};
+  \node[node] at (n2) {};
+  \node[node] at (gnd_l) {};
+  \node[node] at (gnd_c) {};
+  \node[node] at (gnd_r) {};
+  \node[node] at (top_out) {};
+  \node[node] at (bot_out) {};
+  \node[node] at (7.1, 1.4) {};
+  \node[node] at (7.1, -1.4) {};
+  \node[term, label=right:{$\text{DC}^+$}] at (vdc_p) {};
+  \node[term, label=right:{$\text{DC}^-$}] at (vdc_m) {};
+\end{tikzpicture}
+\end{document}

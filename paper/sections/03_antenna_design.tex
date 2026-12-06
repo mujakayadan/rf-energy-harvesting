@@ -1,0 +1,43 @@
+\section{Receiving Antenna Design and CST Simulation}
+
+\subsection{Antenna Parameters and Trade-Offs}
+
+Selecting a receiving antenna for ambient RF scavenging requires balancing radiation efficiency, directional gain, polarization alignment, input impedance, and fractional bandwidth~\cite{balanis2005antenna}. Table~\ref{tab:antenna-tradeoffs} summarizes the candidate antenna families evaluated for UHF/microwave harvesting.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of candidate receiving antenna topologies for ambient RF energy harvesting.}
+  \label{tab:antenna-tradeoffs}
+  \begin{tabular}{llll}
+    \hline
+    Topology & Typical Gain & Polarization & Primary Trade-Off \\
+    \hline
+    Quarter-wave monopole & $2$--$8\text{ dBi}$ & Linear (vertical) & Omnidirectional azimuth; requires ground plane \\
+    Microstrip patch & $5$--$9\text{ dBi}$ & Linear or circular & Planar, low-profile; narrower bandwidth \\
+    Yagi-Uda array & $>10\text{ dBi}$ & Linear & High directional gain; bulky, narrowband \\
+    Helical / Spiral & $6$--$12\text{ dBi}$ & Circular & Wideband, polarization-tolerant; 3D footprint \\
+    \hline
+  \end{tabular}
+\end{table}
+
+To maximize power capture from arbitrarily oriented ambient transmitters, circularly polarized or omnidirectional elements reduce polarization mismatch loss relative to fixed linear arrays~\cite{balanis2005antenna,roy2021quad}. At the same time, planar microstrip patches and quarter-wave monopoles remain attractive for compact sensor nodes due to low fabrication cost and straightforward integration with PCB-mounted rectifier circuits~\cite{boursianis2021triple}.
+
+\subsection{CST Studio Suite Electromagnetic Simulations}
+
+Two receiving antenna candidates were modeled and evaluated in CST Studio Suite: a right-hand circularly polarized (RHCP) microstrip patch antenna and a quarter-wave monopole antenna over a ground plane.
+
+Figure~\ref{fig:cst-patch} shows the 3D far-field gain pattern of the microstrip patch simulation, achieving a peak absolute gain of $3.94\text{ dB}$ with total efficiency of $-0.27\text{ dB}$ ($94\%$) and radiation efficiency of $-0.26\text{ dB}$. Figure~\ref{fig:cst-monopole} shows the 3D $E_\theta$-gain pattern of the quarter-wave monopole topology, reaching a peak directional gain of $8.21\text{ dB}$ in the upper hemisphere lobe, consistent with the $7$--$9\text{ dB}$ target envelope for compact directional/monopole rectenna front-ends.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{cst_patch_farfield.png}
+  \caption{CST Studio Suite 3D far-field gain pattern for the circularly polarized microstrip patch antenna ($3.94\text{ dB}$ peak gain).}
+  \label{fig:cst-patch}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{cst_monopole_pattern.png}
+  \caption{CST Studio Suite 3D $E_\theta$-gain radiation pattern for the quarter-wave monopole antenna ($8.21\text{ dB}$ peak gain).}
+  \label{fig:cst-monopole}
+\end{figure}

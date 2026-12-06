@@ -1,0 +1,11 @@
+\section{Introduction}
+
+Autonomous wireless sensor networks (WSNs) deployed across industrial telemetry, structural health monitoring, and smart-building infrastructure are constrained by the finite lifespan and periodic replacement cost of electrochemical batteries~\cite{lu2014survey,shigeta2013ambient}. Among ambient scavenging modalities—solar, thermal, vibrational, and electromagnetic—ambient radio-frequency (RF) energy harvesting is uniquely independent of illumination or mechanical motion, drawing power continuously from ubiquitous cellular base stations, WLAN access points ($100\text{ mW}$ typical EIRP), and broadcast transmitters~\cite{nalini2017energy,zeng2018compact}.
+
+In free space, however, the incident RF power density decays quadratically with distance $R$ according to the Friis transmission equation:
+\begin{equation}
+P_r = P_t G_t G_r \left( \frac{\lambda}{4\pi R} \right)^2,
+\end{equation}
+where $P_t$ and $P_r$ denote transmitted and received power, $G_t$ and $G_r$ are the transmitter and receiver antenna gains, and $\lambda = c / f$ is the operating wavelength~\cite{balanis2005antenna}. Because ambient received power typically spans $-30\text{ dBm}$ to $0\text{ dBm}$ ($1\text{ }\mu\text{W}$ to $1\text{ mW}$), the induced RF peak voltage across a $50\text{ }\Omega$ antenna port often falls below the forward turn-on threshold of conventional silicon p-n diodes~\cite{lu2014survey,griguer2015design}.
+
+To bridge this gap, a practical RF energy harvesting node (a \emph{rectenna}) requires co-design across four tightly coupled stages: (i) a receiving antenna tuned to the target cellular/ISM spectrum, (ii) a low-loss impedance matching and bandpass filtering network, (iii) a low-barrier Schottky diode rectifier/voltage multiplier, and (iv) an ultra-low-voltage power management unit (PMU) with energy storage~\cite{shigeta2013ambient,boursianis2021triple}. This paper presents the system architecture, CST Studio Suite electromagnetic antenna simulations, Greinacher rectifier topology, and \texttt{LTC3108-1} power management stage of an ambient RF energy harvesting prototype.

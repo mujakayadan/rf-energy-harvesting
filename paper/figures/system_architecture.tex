@@ -1,0 +1,38 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  node distance=10mm and 18mm,
+  block/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw=black!75,
+    fill=blue!5,
+    thick,
+    minimum width=24mm,
+    minimum height=13mm,
+    align=center,
+    inner sep=4pt
+  },
+  pmu/.style={
+    block,
+    fill=teal!8
+  },
+  arr/.style={-{Stealth[length=2.3mm]}, thick, draw=black!80}
+]
+  \node[block] (ant) {Receiving\\Antenna\\{\scriptsize ($Z_{\text{ant}} = R_a + jX_a$)}};
+  \node[block, right=of ant] (imn) {Impedance\\Matching \& BPF\\{\scriptsize ($Z_{\text{in}} = Z_{\text{ant}}^*$)}};
+  \node[block, right=of imn] (rect) {Greinacher\\Schottky Rectifier\\{\scriptsize (RF $\to$ DC)}};
+  \node[pmu, right=of rect] (pmu) {LTC3108-1 PMU\\\& Storage Cap\\{\scriptsize (20 mV start, 2.2 V LDO)}};
+  \node[block, fill=orange!8, right=of pmu] (load) {Low-Power\\Sensor Load\\{\scriptsize ($\mu$W--mW)}};
+
+  \draw[arr] (ant) -- node[above, font=\scriptsize] {RF} (imn);
+  \draw[arr] (imn) -- node[above, font=\scriptsize] {Matched RF} (rect);
+  \draw[arr] (rect) -- node[above, font=\scriptsize] {Unreg.\ DC} (pmu);
+  \draw[arr] (pmu) -- node[above, font=\scriptsize] {Reg.\ DC} (load);
+\end{tikzpicture}
+\end{document}

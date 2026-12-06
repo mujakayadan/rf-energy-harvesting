@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+
+\setlength{\topmargin}{-0.5in}
+\setlength{\textheight}{9.0in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\setlength{\textwidth}{6.5in}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}}
+
+\title{\textbf{Design and Simulation of an Ambient RF Energy Harvesting Rectenna System with Greinacher Rectification and Ultra-Low-Voltage Power Management}}
+\author{Muja Kayadan \\ \texttt{mujakayadan@outlook.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ambient radio-frequency (RF) energy harvesting offers a battery-free power path for ultra-low-power wireless sensor nodes, yet faces severe free-space attenuation and sub-threshold diode turn-on voltages at milliwatt and microwatt incident power levels. This work presents the end-to-end system design and electromagnetic antenna simulation of an ambient RF energy harvesting rectenna architecture operating across cellular (GSM) and ISM bands. The front-end pairs high-gain microstrip patch and quarter-wave monopole receiving topologies simulated in CST Studio Suite ($3.94\text{ dB}$ right-hand circularly polarized patch gain; $8.21\text{ dB}$ peak $E_\theta$ monopole gain) with an $m$-derived bandpass and series-RLC impedance matching network to enforce complex conjugate power transfer ($Z_{\text{in}} = Z_{\text{ant}}^*$). RF-to-DC conversion is realized via a modified single-stage full-wave Greinacher Schottky rectifier, followed by an \texttt{LTC3108-1} step-up DC-DC converter capable of cold-starting from $20\text{ mV}$ inputs to regulate a $2.2\text{ V}$ LDO rail and storage capacitor. We analyze the link-budget, impedance mismatch, and rectifier efficiency trade-offs, and document qualitative GSM-band LED load verification alongside the simulation-to-bench validation gap.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_architecture}
+\input{sections/03_antenna_design}
+\input{sections/04_matching_and_rectifier}
+\input{sections/05_power_management_and_losses}
+\input{sections/06_conclusion}
+
+\bibliographystyle{ieeetr}
+\bibliography{refs}
+
+\end{document}

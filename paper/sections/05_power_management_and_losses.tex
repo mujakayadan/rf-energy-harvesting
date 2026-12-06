@@ -1,0 +1,36 @@
+\section{Power Management, Loss Mechanisms, and Prototype Evaluation}
+
+\subsection{Ultra-Low-Voltage Boost Conversion (\texttt{LTC3108-1})}
+
+Even with a Greinacher voltage doubler, ambient RF signals at practical distances yield raw DC voltages well below the $1.8$--$3.3\text{ V}$ operating rail required by microcontrollers and wireless transceivers. To bridge this gap, the architecture incorporates the \texttt{LTC3108-1} integrated step-up DC-DC converter and power manager, whose key specifications are listed in Table~\ref{tab:ltc3108}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Key electrical specifications of the \texttt{LTC3108-1} power management unit.}
+  \label{tab:ltc3108}
+  \begin{tabular}{ll}
+    \hline
+    Parameter & Specification \\
+    \hline
+    Minimum input start-up voltage & $20\text{ mV}$ (with external step-up transformer) \\
+    Primary regulated output ($V_{\text{OUT}}$) & Programmable fixed rails (including $2.2\text{ V}$ LDO) \\
+    Secondary storage management & Host-gated backup capacitor / supercapacitor \\
+    Package footprints & $12$-lead $3\text{ mm} \times 4\text{ mm}$ DFN, $16$-lead SSOP \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{System Loss Budget and Qualitative GSM Test}
+
+Three physical loss mechanisms dominate ambient RF scavenging performance:
+\begin{enumerate}
+  \item \textbf{Free-Space Path Loss:} Power density falls as $1/R^2$, limiting high-power harvesting to near-field or line-of-sight proximity to active transmitters.
+  \item \textbf{Impedance Mismatch Loss:} Standing waves arise between the antenna and rectifier whenever $Z_{\text{in}} \neq Z_{\text{ant}}^*$, reflecting incident RF power back to the antenna.
+  \item \textbf{Conductor and Dielectric Losses:} Skin-effect resistance in copper traces and dielectric dissipation in FR-4 substrates increase with frequency, motivating low-loss substrates and short microstrip feeds~\cite{griguer2015design}.
+\end{enumerate}
+
+In qualitative bench testing using a GSM-band receiving antenna driving an LED indicator load, an active mobile handset call within close proximity sustained continuous LED illumination for the duration of the call, confirming end-to-end RF-to-DC energy capture.
+
+\subsection{Limitations and Future Work}
+
+The current study establishes the electromagnetic antenna simulations and rectenna circuit architecture, but lacks systematic vector network analyzer (VNA) $S_{11}$ measurements and calibrated input-power sweeps ($P_{\text{in}}$ in $\text{dBm}$) across load resistances $R_{\text{load}}$. Future work will fabricate the matched Greinacher + \texttt{LTC3108-1} PCB on a low-loss Rogers substrate and characterize $\eta_{\text{RF}\to\text{DC}}$ across $-20\text{ dBm}$ to $+10\text{ dBm}$ in an anechoic chamber.

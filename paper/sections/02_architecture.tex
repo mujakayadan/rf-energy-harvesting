@@ -1,0 +1,16 @@
+\section{System Architecture}
+
+Figure~\ref{fig:system-arch} illustrates the five-stage RF-to-DC energy harvesting chain. Incident electromagnetic waves are captured by the receiving antenna, passed through an impedance matching and bandpass filtering network to suppress out-of-band interference and eliminate reflection losses, rectified into unregulated DC by a modified Greinacher Schottky bridge, boosted and regulated by an \texttt{LTC3108-1} DC-DC converter into a reservoir capacitor, and delivered to a low-power sensor or indicator load.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{system_architecture.pdf}
+  \caption{End-to-end ambient RF energy harvesting rectenna architecture.}
+  \label{fig:system-arch}
+\end{figure}
+
+Overall RF-to-DC power conversion efficiency $\eta_{\text{sys}}$ is governed by the product of antenna radiation efficiency $\eta_{\text{rad}}$, matching-network transmission efficiency $\eta_{\text{match}}$, rectifier conversion efficiency $\eta_{\text{rect}}$, and PMU conversion efficiency $\eta_{\text{PMU}}$:
+\begin{equation}
+\eta_{\text{sys}} = \eta_{\text{rad}} \cdot \eta_{\text{match}} \cdot \eta_{\text{rect}} \cdot \eta_{\text{PMU}} = \frac{P_{\text{DC,out}}}{P_{\text{RF,inc}}}.
+\end{equation}
+Because passive components cannot amplify power, minimizing insertion loss in the matching network and forward voltage drop in the rectifier diodes is critical to preserving net harvested energy~\cite{griguer2015design,roy2021quad}.
