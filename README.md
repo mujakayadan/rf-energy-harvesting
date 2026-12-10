@@ -80,7 +80,7 @@ pdflatex -interaction=nonstopmode greinacher_rectifier.tex
 rf-energy-harvesting/
 ├── .github/workflows/
 │   ├── ci.yml                     # LaTeX PDF build verification
-│   └── notify-blog.yml            # Triggers blog-mujakayadan paper sync on paper/** push
+│   └── notify-blog.yml            # Triggers blog paper sync on paper/** push
 ├── paper/
 │   ├── figures/                   # TikZ standalone diagrams (.tex/.pdf/.png) and CST plots
 │   ├── sections/                  # Modular LaTeX sections (01 through 06)
